@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>05022026tkja12</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #fce4ec;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #ad1457;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(240, 98, 146, 0.3);
+            text-align: center;
+            border: 4px solid #f48fb1;
+            position: relative;
+        }
+
+        /* Slide Logic */
+        .slide {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Elements */
+        h1 { font-size: 2rem; margin-bottom: 10px; }
+        
+        /* Wrapper untuk foto berdampingan */
+        .photo-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+
+        .image-box {
+            width: 100%;
+            border-radius: 15px;
+            border: 3px solid #fce4ec;
+            object-fit: cover;
+        }
+
+        .photo-half {
+            width: 50%;
+            height: 150px; /* Tinggi disamakan agar rapi */
+        }
+
+        /* GIF yang ditarik/stretched */
+        .gif-box {
+            width: 100%;
+            height: 110px;
+            object-fit: fill; 
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .message-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-top: 15px;
+            color: #880e4f;
+        }
+
+        .btn {
+            background-color: #ec407a;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn:hover {
+            background-color: #d81b60;
+            transform: translateY(-2px);
+        }
+
+        #slide3 .message-text {
+            font-weight: bold;
+            font-size: 1.3rem;
+            color: #c2185b;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="slide1" class="slide active">
+            <div style="font-size: 60px;">🎁</div>
+            <h1>Klik tombol dibawah ini</h1>
+            <h1>👇</h1>
+            <button class="btn" onclick="showSlide(2)">Selanjutnya</button>
+        </div>
+
+        <div id="slide2" class="slide">
+            <h1>Happy Birthday! 🥳</h1>
+            <img src="./foto3.jpg" alt="Birthday Photo" class="image-box">
+            
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTZjMDliOTUyazdmZHEzNmk4MWFrcWZ4NDB4NWliN25maWsxaTQxZm9jaGt3cWc0YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/dhG1bf1Xijgbz8lIzx/giphy.gif" alt="Happy Dance" class="gif-box">
+            
+            <p class="message-text">
+              "Selamat ulang tahun! Sehat selalu, panjang umur, dan dilancarkan semua urusannya. Semoga tahun ini membawa banyak kebahagiaan yang nggak terduga buat kamu! ✨🎂"🥳💗</em>
+            </p>
+            <button class="btn" onclick="showSlide(3)">Satu lagi... ❤️</button>
+        </div>
+
+        <div id="slide3" class="slide">
+            <div class="photo-wrapper">
+                <img src="./foto2.jpg" alt="Best Moment 1" class="image-box photo-half">
+                <img src="./foto1.jpg" alt="Best Moment 2" class="image-box photo-half">
+            </div>
+
+            <p class="message-text">
+              "Happy Birthday! Dari kita berdua buat kamu, semoga di umur yang baru ini kamu makin bahagia dan semua impianmu satu per satu tercapai. Makasih ya udah jadi bagian dari circle kita. Kita bakal selalu ada buat dukung kamu kapan pun! 🥳💗
+            </p>
+            <div style="margin-top: 20px; font-size: 25px;">💖🌸✨</div>
+        </div>
+
+    </div>
+
+    <script>
+        function showSlide(slideNumber) {
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(s => s.classList.remove('active'));
+            document.getElementById('slide' + slideNumber).classList.add('active');
+            launchConfetti();
+        }
+
+        function launchConfetti() {
+            confetti({
+                particleCount: 100,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#ff69b4', '#ff1493', '#ffffff']
+            });
+        }
+    </script>
+</body>
+</html>
